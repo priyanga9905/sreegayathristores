@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sree Gayathri Stores — Timeless Elegance</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        gold: { light: '#f0d080', DEFAULT: '#c9a84c', dark: '#8B6914' },
+        cream: { light: '#fdf8ee', DEFAULT: '#f5e6c8', dark: '#e8d0a0' },
+        maroon: { light: '#8B2035', DEFAULT: '#6B1020', dark: '#3D0010' },
+      },
+      fontFamily: {
+        cinzel: ['"Cinzel Decorative"', 'serif'],
+        cinzelPlain: ['Cinzel', 'serif'],
+        cormorant: ['"Cormorant Garamond"', 'serif'],
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root {
+    --gold: #c9a84c; --gold-light: #f0d080; --gold-dark: #8B6914;
+    --cream: #f5e6c8; --cream-light: #fdf8ee; --cream-dark: #e8d0a0;
+    --maroon: #6B1020; --maroon-light: #8B2035; --maroon-dark: #3D0010;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream-light); font-family: 'Cormorant Garamond', serif; overflow-x: hidden; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream-dark); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* Flash Bar */
+  #flashbar {
+    background: linear-gradient(90deg, var(--maroon-dark), var(--maroon), var(--maroon-dark));
+    color: var(--gold-light);
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    overflow: hidden;
+    position: relative;
+    z-index: 50;
+  }
+  .flash-track {
+    display: flex;
+    white-space: nowrap;
+    animation: flashScroll 28s linear infinite;
+  }
+  .flash-track span { padding: 0 3rem; }
+  @keyframes flashScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* Header */
+  #site-header {
+    background: linear-gradient(135deg, var(--maroon-dark) 0%, var(--maroon) 60%, #7a1a2e 100%);
+    border-bottom: 2px solid var(--gold);
+    position: sticky; top: 0; z-index: 40;
+    box-shadow: 0 4px 24px rgba(61,0,16,0.5);
+  }
+  .logo-text { font-family: 'Cinzel Decorative', serif; color: var(--gold-light); line-height: 1.1; }
+  .logo-sub { font-family: 'Cinzel', serif; color: var(--cream-dark); letter-spacing: 0.35em; font-size: 0.6rem; }
+  .lotus-divider { color: var(--gold); font-size: 1.2rem; opacity: 0.7; }
+
+  /* Nav */
+  #sidebar {
+    position: fixed; left: 0; top: 0; height: 100vh; width: 280px;
+    background: linear-gradient(180deg, var(--maroon-dark) 0%, #4a0010 100%);
+    border-right: 1px solid rgba(201,168,76,0.3);
+    z-index: 35; transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    overflow-y: auto;
+  }
+  #sidebar.open { transform: translateX(0); }
+  #sidebar-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+    z-index: 34; opacity: 0; pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  #sidebar-overlay.show { opacity: 1; pointer-events: all; }
+
+  /* Hero Carousel */
+  #hero { position: relative; overflow: hidden; background: var(--maroon-dark); }
+  .slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1.2s ease; }
+  .slide.active { opacity: 1; position: relative; }
+  .slide-bg {
+    width: 100%; height: 460px; object-fit: cover;
+    filter: brightness(0.6);
+  }
+  .slide-content {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(0deg, rgba(61,0,16,0.95) 0%, transparent 100%);
+    padding: 2.5rem 2rem 2rem;
+  }
+  .carousel-dots { position: absolute; bottom: 1rem; right: 1.5rem; display: flex; gap: 6px; z-index: 5; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(201,168,76,0.4); cursor: pointer; transition: all 0.3s; }
+  .dot.active { background: var(--gold); transform: scale(1.3); }
+
+  /* Product Cards */
+  .product-card {
+    background: white;
+    border: 1px solid var(--cream-dark);
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+    position: relative;
+  }
+  .product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 48px rgba(107,16,32,0.2), 0 0 0 1px var(--gold);
+  }
+  .product-card:hover .card-overlay { opacity: 1; }
+  .card-img { width: 100%; height: 280px; object-fit: cover; transition: transform 0.5s ease; }
+  .product-card:hover .card-img { transform: scale(1.04); }
+  .card-overlay {
+    position: absolute; inset: 0; background: rgba(61,0,16,0.5);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .overlay-btn {
+    background: var(--gold); color: var(--maroon-dark);
+    font-family: 'Cinzel', serif; font-size: 0.75rem; letter-spacing: 0.15em;
+    padding: 0.6rem 1.5rem; border: none; cursor: pointer;
+    font-weight: 600;
+  }
+  .badge-new {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--gold); color: var(--maroon-dark);
+    font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.1em;
+    padding: 3px 10px; font-weight: 700;
+  }
+  .badge-offer {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--maroon); color: var(--gold-light);
+    font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 0.1em;
+    padding: 3px 10px; font-weight: 700;
+  }
+
+  /* Category tiles */
+  .cat-tile {
+    position: relative; overflow: hidden; cursor: pointer;
+    border: 1px solid var(--cream-dark); border-radius: 2px;
+    transition: all 0.3s;
+  }
+  .cat-tile:hover { border-color: var(--gold); box-shadow: 0 8px 24px rgba(107,16,32,0.15); }
+  .cat-tile img { width: 100%; height: 160px; object-fit: cover; transition: transform 0.5s; }
+  .cat-tile:hover img { transform: scale(1.07); }
+  .cat-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(0deg, rgba(61,0,16,0.92), transparent);
+    padding: 1.5rem 0.75rem 0.75rem;
+    font-family: 'Cinzel', serif; color: var(--gold-light);
+    font-size: 0.75rem; letter-spacing: 0.12em; text-align: center;
+  }
+
+  /* Section headers */
+  .sec-title {
+    font-family: 'Cinzel Decorative', serif;
+    color: var(--maroon);
+    position: relative; display: inline-block;
+  }
+  .sec-title::after {
+    content: ''; display: block; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin-top: 6px;
+  }
+  .ornament { color: var(--gold); font-size: 1.1rem; }
+
+  /* Product Detail Page */
+  #product-page {
+    display: none; position: fixed; inset: 0;
+    background: var(--cream-light); z-index: 60;
+    overflow-y: auto;
+  }
+  #product-page.show { display: block; }
+  .detail-img-main { width: 100%; max-height: 520px; object-fit: cover; border: 1px solid var(--cream-dark); }
+  .detail-thumb { width: 72px; height: 72px; object-fit: cover; cursor: pointer; border: 2px solid transparent; transition: border-color 0.2s; }
+  .detail-thumb.active { border-color: var(--gold); }
+  .tag-chip {
+    display: inline-block; background: var(--cream-dark);
+    color: var(--maroon); font-family: 'Cinzel', serif;
+    font-size: 0.65rem; letter-spacing: 0.1em;
+    padding: 4px 12px; border-radius: 20px; margin: 3px;
+  }
+  .spec-row { display: flex; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid var(--cream-dark); }
+  .spec-key { font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--maroon); min-width: 130px; text-transform: uppercase; }
+  .spec-val { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: #333; }
+  .contact-cta {
+    background: linear-gradient(135deg, var(--maroon), var(--maroon-light));
+    color: var(--gold-light); font-family: 'Cinzel', serif;
+    font-size: 0.8rem; letter-spacing: 0.15em; padding: 0.9rem 2rem;
+    border: none; cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .contact-cta:hover { background: linear-gradient(135deg, var(--maroon-light), var(--maroon)); box-shadow: 0 6px 20px rgba(107,16,32,0.35); transform: translateY(-2px); }
+
+  /* Admin Panel */
+  #admin-modal {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85); z-index: 100;
+    align-items: center; justify-content: center;
+  }
+  #admin-modal.show { display: flex; }
+  .admin-box {
+    background: var(--cream-light);
+    border: 2px solid var(--gold);
+    max-width: 460px; width: 92%;
+    max-height: 90vh; overflow-y: auto;
+  }
+  #admin-panel {
+    display: none; position: fixed; inset: 0;
+    background: var(--cream-light); z-index: 70;
+    overflow-y: auto;
+  }
+  #admin-panel.show { display: block; }
+  .admin-tab { font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.1em; padding: 0.7rem 1.2rem; border-bottom: 2px solid transparent; cursor: pointer; color: var(--maroon); transition: all 0.2s; }
+  .admin-tab.active { border-bottom-color: var(--gold); color: var(--gold-dark); }
+  .upload-zone {
+    border: 2px dashed var(--gold-dark); background: var(--cream);
+    border-radius: 2px; padding: 2.5rem 1rem; text-align: center;
+    cursor: pointer; transition: all 0.3s;
+  }
+  .upload-zone.drag { background: var(--cream-dark); border-color: var(--gold); }
+  .admin-input {
+    width: 100%; border: 1px solid var(--cream-dark);
+    background: white; padding: 0.6rem 0.9rem;
+    font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+    color: #333; outline: none; transition: border-color 0.2s;
+  }
+  .admin-input:focus { border-color: var(--gold); }
+  .admin-btn {
+    background: var(--maroon); color: var(--gold-light);
+    font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.12em;
+    padding: 0.65rem 1.5rem; border: none; cursor: pointer; transition: all 0.2s;
+  }
+  .admin-btn:hover { background: var(--maroon-light); }
+  .admin-btn-gold {
+    background: var(--gold); color: var(--maroon-dark);
+    font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.12em;
+    padding: 0.65rem 1.5rem; border: none; cursor: pointer; transition: all 0.2s;
+  }
+  .product-thumb-admin {
+    width: 80px; height: 80px; object-fit: cover;
+    border: 1px solid var(--cream-dark);
+  }
+
+  /* Footer */
+  #footer {
+    background: linear-gradient(180deg, var(--maroon-dark) 0%, #1a0008 100%);
+    border-top: 2px solid var(--gold);
+  }
+
+  /* Utility */
+  .gold-line { height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+  .btn-maroon { background: var(--maroon); color: var(--gold-light); font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.12em; padding: 0.6rem 1.4rem; border: none; cursor: pointer; transition: all 0.2s; }
+  .btn-maroon:hover { background: var(--maroon-light); }
+  .btn-outline-gold { background: transparent; color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.72rem; letter-spacing: 0.12em; padding: 0.6rem 1.4rem; border: 1px solid var(--gold); cursor: pointer; transition: all 0.2s; }
+  .btn-outline-gold:hover { background: var(--gold); color: var(--maroon-dark); }
+
+  .photo-grid-item {
+    break-inside: avoid;
+    margin-bottom: 16px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .photo-grid-item img { width: 100%; display: block; border: 1px solid var(--cream-dark); transition: transform 0.4s; }
+  .photo-grid-item:hover img { transform: scale(1.03); }
+  .photo-grid-item .item-hover {
+    position: absolute; inset: 0; background: rgba(61,0,16,0.55);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .photo-grid-item:hover .item-hover { opacity: 1; }
+
+  /* ── DARK MODE ── */
+  body.dark-mode {
+    --cream-light: #1a1008;
+    --cream: #231508;
+    --cream-dark: #3a2510;
+    background: var(--cream-light);
+  }
+  body.dark-mode .product-card { background: #231508; border-color: #3a2510; }
+  body.dark-mode .spec-val { color: var(--cream-dark); filter: brightness(2.5); }
+  body.dark-mode #search-bar { background: #231508; }
+  body.dark-mode .admin-input { background: #231508; color: var(--cream-dark); filter: brightness(1.8); }
+  body.dark-mode #admin-panel { background: #1a1008; }
+  body.dark-mode .admin-box { background: #1a1008; }
+  .dark-toggle {
+    background: none; border: 1px solid rgba(201,168,76,0.35); border-radius: 20px;
+    color: rgba(201,168,76,0.7); cursor: pointer; font-size: 0.85rem;
+    padding: 3px 8px; transition: all 0.3s; line-height: 1;
+  }
+  .dark-toggle:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ── GALLERY LIGHTBOX ── */
+  #lightbox {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.94); z-index: 200;
+    align-items: center; justify-content: center; flex-direction: column;
+  }
+  #lightbox.show { display: flex; }
+  #lightbox-img {
+    max-width: 90vw; max-height: 80vh;
+    object-fit: contain; border: 1px solid rgba(201,168,76,0.3);
+    box-shadow: 0 0 60px rgba(0,0,0,0.8);
+  }
+  #lightbox-caption {
+    font-family: 'Cormorant Garamond', serif; color: var(--cream-dark);
+    font-size: 1rem; font-style: italic; margin-top: 1rem; opacity: 0.8;
+  }
+  #lightbox-close {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    background: none; border: 1px solid rgba(201,168,76,0.5); border-radius: 50%;
+    color: var(--gold-light); width: 40px; height: 40px; font-size: 1.1rem;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  #lightbox-close:hover { background: rgba(201,168,76,0.2); border-color: var(--gold); }
+  #lightbox-prev, #lightbox-next {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.35);
+    color: var(--gold-light); width: 44px; height: 44px; font-size: 1.2rem;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s; border-radius: 2px;
+  }
+  #lightbox-prev { left: 1rem; }
+  #lightbox-next { right: 1rem; }
+  #lightbox-prev:hover, #lightbox-next:hover { background: rgba(201,168,76,0.3); }
+
+  /* ── ANNOUNCEMENT POPUP ── */
+  #announce-popup {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75); z-index: 150;
+    align-items: center; justify-content: center;
+  }
+  #announce-popup.show { display: flex; }
+  .announce-box {
+    background: var(--cream-light); border: 2px solid var(--gold);
+    max-width: 480px; width: 92%; position: relative; overflow: hidden;
+    animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  @keyframes popIn {
+    from { transform: scale(0.85); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .announce-close {
+    position: absolute; top: 0.75rem; right: 0.75rem;
+    background: none; border: none; color: var(--maroon); font-size: 1.1rem;
+    cursor: pointer; opacity: 0.6; transition: opacity 0.2s;
+  }
+  .announce-close:hover { opacity: 1; }
+
+  @media (max-width: 640px) {
+    .slide-bg { height: 260px; }
+    .logo-text { font-size: 1rem !important; }
+    .card-img { height: 220px; }
+    #lightbox-prev { left: 0.25rem; }
+    #lightbox-next { right: 0.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ FLASH BAR ═══════════════════ -->
+<div id="flashbar" class="py-2">
+  <div class="flash-track" id="flashTrack">
+    <span>🪷 New Arrivals: Kanjivaram Silk Collection 2025</span>
+    <span>✦ Festival Special: 20% off on Banarasi Sarees — Use Code FESTIVE20</span>
+    <span>🪷 Free Shipping on Orders Above ₹5,000</span>
+    <span>✦ Exclusive Handloom Cotton Collection Now Available</span>
+    <span>🪷 Bridal Consultation Available — Book Your Appointment Today</span>
+    <span>✦ New Arrivals: Kanjivaram Silk Collection 2025</span>
+    <span>🪷 Festival Special: 20% off on Banarasi Sarees — Use Code FESTIVE20</span>
+    <span>✦ Free Shipping on Orders Above ₹5,000</span>
+    <span>🪷 Exclusive Handloom Cotton Collection Now Available</span>
+    <span>✦ Bridal Consultation Available — Book Your Appointment Today</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ HEADER ════════════════════════ -->
+<header id="site-header" class="px-4 py-3">
+  <div class="max-w-6xl mx-auto flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <button id="menu-btn" onclick="toggleSidebar()" class="text-gold-light p-1 hover:text-gold transition-colors" aria-label="Menu">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <div class="cursor-pointer" onclick="showHome()">
+        <div class="logo-text text-xl md:text-2xl font-bold">🪷 Sree Gayathri Stores</div>
+        <div class="logo-sub tracking-widest" style="font-style:italic;letter-spacing:0.18em;color:var(--gold-light);opacity:0.85">Weaving Dreams. Adorning Souls.</div>
+      </div>
+    </div>
+    <nav class="hidden md:flex items-center gap-6">
+      <a onclick="showHome()" class="text-cream-light font-cinzelPlain text-xs tracking-widest hover:text-gold cursor-pointer transition-colors">HOME</a>
+      <a onclick="showSection('collections')" class="text-cream-light font-cinzelPlain text-xs tracking-widest hover:text-gold cursor-pointer transition-colors">COLLECTIONS</a>
+      <a onclick="showSection('gallery')" class="text-cream-light font-cinzelPlain text-xs tracking-widest hover:text-gold cursor-pointer transition-colors">GALLERY</a>
+      <a onclick="scrollToFooter()" class="text-cream-light font-cinzelPlain text-xs tracking-widest hover:text-gold cursor-pointer transition-colors">CONTACT</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <button onclick="openSearch()" class="text-cream-light hover:text-gold transition-colors p-1" title="Search">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </button>
+      <button onclick="toggleDarkMode()" class="dark-toggle" id="dark-btn" title="Toggle Dark Mode">🌙</button>
+      <button onclick="openWhatsApp()" class="text-cream-light hover:text-gold transition-colors p-1" title="WhatsApp">
+        <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      </button>
+      <!-- Admin Login Icon — subtle lock icon next to WhatsApp -->
+      <button onclick="openAdminModal()" class="transition-colors p-1" title="Admin Login" style="color:rgba(201,168,76,0.35);hover:color:var(--gold)" onmouseover="this.style.color='var(--gold)'" onmouseout="this.style.color='rgba(201,168,76,0.35)'">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Search bar (hidden by default) -->
+<div id="search-bar" class="hidden bg-cream-dark border-b border-gold-dark py-2 px-4">
+  <div class="max-w-6xl mx-auto flex gap-2">
+    <input id="search-input" oninput="doSearch(this.value)" class="admin-input flex-1" placeholder="Search sarees by name, fabric, colour…" style="font-size:1rem"/>
+    <button onclick="closeSearch()" class="btn-maroon text-xs">✕</button>
+  </div>
+  <div id="search-results" class="mt-2"></div>
+</div>
+
+<!-- ═══════════════════════════════════════ SIDEBAR ════════════════════════ -->
+<div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+<aside id="sidebar" class="pt-16 pb-6">
+  <div class="px-5 mb-6 text-center">
+    <div class="logo-text text-base mb-1">🪷 Sree Gayathri Stores</div>
+    <div style="font-family:'Cinzel',serif;font-size:0.55rem;letter-spacing:0.15em;color:var(--gold);opacity:0.8;font-style:italic;margin-top:3px">Weaving Dreams. Adorning Souls.</div>
+    <div class="gold-line mt-4"></div>
+  </div>
+  <nav>
+    <div class="px-5 mb-2" style="font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.2em;color:var(--gold);opacity:0.7">NAVIGATE</div>
+    <ul>
+      <li onclick="showHome();toggleSidebar();" class="flex items-center gap-3 px-5 py-3 hover:bg-white/10 cursor-pointer transition-colors border-b border-white/5" style="color:var(--cream-dark);font-family:'Cormorant Garamond',serif;font-size:1.05rem">
+        <span style="color:var(--gold)">🪷</span> Home
+      </li>
+      <li onclick="showSection('collections');toggleSidebar();" class="flex items-center gap-3 px-5 py-3 hover:bg-white/10 cursor-pointer transition-colors border-b border-white/5" style="color:var(--cream-dark);font-family:'Cormorant Garamond',serif;font-size:1.05rem">
+        <span style="color:var(--gold)">🪷</span> All Collections
+      </li>
+      <li onclick="showSection('gallery');toggleSidebar();" class="flex items-center gap-3 px-5 py-3 hover:bg-white/10 cursor-pointer transition-colors border-b border-white/5" style="color:var(--cream-dark);font-family:'Cormorant Garamond',serif;font-size:1.05rem">
+        <span style="color:var(--gold)">🪷</span> Photo Gallery
+      </li>
+      <li onclick="scrollToFooter();toggleSidebar();" class="flex items-center gap-3 px-5 py-3 hover:bg-white/10 cursor-pointer transition-colors border-b border-white/5" style="color:var(--cream-dark);font-family:'Cormorant Garamond',serif;font-size:1.05rem">
+        <span style="color:var(--gold)">🪷</span> Contact Us
+      </li>
+      <li onclick="openWhatsApp();toggleSidebar();" class="flex items-center gap-3 px-5 py-3 hover:bg-white/10 cursor-pointer transition-colors border-b border-white/5" style="color:var(--cream-dark);font-family:'Cormorant Garamond',serif;font-size:1.05rem">
+        <span style="color:var(--gold)">🪷</span> WhatsApp Enquiry
+      </li>
+    </ul>
+
+    <div class="gold-line mx-5 my-5"></div>
+
+    <div class="px-5 mb-2" style="font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.2em;color:var(--gold);opacity:0.7">BROWSE BY</div>
+    <ul>
+      <li onclick="filterByCategory('Kanjivaram Silk');toggleSidebar();" class="flex items-center gap-3 px-5 py-2 hover:bg-white/10 cursor-pointer transition-colors border-b border-white/5" style="color:var(--cream-dark);font-family:'Cormorant Garamond',serif;font-size:0.95rem">
+        <span style="color:var(--gold);font-size:0.7rem">✦</span> Kanjivaram Silk
+      </li>
+      <li onclick="filterByCategory('Banarasi');toggleSidebar();" class="flex items-center gap-3 px-5 py-2 hover:bg-white/10 cursor-pointer transition-colors border-b border-white/5" style="color:var(--cream-dark);font-family:'Cormorant Garamond',serif;font-size:0.95rem">
+        <span style="color:var(--gold);font-size:0.7rem">✦</span> Banarasi
+      </li>
+      <li onclick="filterByCategory('Bridal Collection');toggleSidebar();" class="flex items-center gap-3 px-5 py-2 hover:bg-white/10 cursor-pointer transition-colors border-b border-white/5" style="color:var(--cream-dark);font-family:'Cormorant Garamond',serif;font-size:0.95rem">
+        <span style="color:var(--gold);font-size:0.7rem">✦</span> Bridal Collection
+      </li>
+      <li onclick="filterByCategory('Cotton Handloom');toggleSidebar();" class="flex items-center gap-3 px-5 py-2 hover:bg-white/10 cursor-pointer transition-colors border-b border-white/5" style="color:var(--cream-dark);font-family:'Cormorant Garamond',serif;font-size:0.95rem">
+        <span style="color:var(--gold);font-size:0.7rem">✦</span> Cotton Handloom
+      </li>
+      <li onclick="filterByCategory('Mysore Silk');toggleSidebar();" class="flex items-center gap-3 px-5 py-2 hover:bg-white/10 cursor-pointer transition-colors" style="color:var(--cream-dark);font-family:'Cormorant Garamond',serif;font-size:0.95rem">
+        <span style="color:var(--gold);font-size:0.7rem">✦</span> View All →
+      </li>
+    </ul>
+
+    <div class="gold-line mx-5 my-5"></div>
+
+    <!-- Store hours in sidebar -->
+    <div class="px-5">
+      <div style="font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.2em;color:var(--gold);opacity:0.7;margin-bottom:0.75rem">STORE HOURS</div>
+      <div id="sidebar-hours" style="font-family:'Cormorant Garamond',serif;color:var(--cream-dark);font-size:0.9rem;line-height:2;opacity:0.85"></div>
+    </div>
+  </nav>
+</aside>
+
+<!-- ═══════════════════════════════════════ MAIN ════════════════════════════ -->
+<main id="main-content">
+
+  <!-- HOME PAGE -->
+  <div id="home-page">
+
+    <!-- Hero Carousel -->
+    <section id="hero">
+      <div id="carousel-container" style="position:relative;height:460px;overflow:hidden;background:var(--maroon-dark)">
+        <!-- Slides generated by JS -->
+      </div>
+      <div class="carousel-dots" id="carousel-dots"></div>
+    </section>
+
+    <!-- Category Tiles -->
+    <section class="py-10 px-4 max-w-6xl mx-auto">
+      <div class="text-center mb-8">
+        <div class="ornament text-center mb-2">🪷 ✦ 🪷</div>
+        <h2 class="sec-title text-xl md:text-2xl mb-2">Our Collections</h2>
+        <p class="text-maroon font-cormorant text-lg italic">Explore the finest weaves from across India</p>
+      </div>
+      <div id="category-tiles" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <!-- Tiles rendered by JS -->
+      </div>
+    </section>
+
+    <div class="gold-line mx-4 my-2"></div>
+
+    <!-- Featured Products -->
+    <section class="py-10 px-4 max-w-6xl mx-auto">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <div class="ornament mb-1">🪷</div>
+          <h2 class="sec-title text-xl md:text-2xl">Featured Sarees</h2>
+        </div>
+        <button onclick="showSection('collections')" class="btn-outline-gold text-xs">View All →</button>
+      </div>
+      <div id="featured-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+        <!-- Cards rendered by JS -->
+      </div>
+    </section>
+
+    <!-- Offer Banner -->
+    <section class="my-6 mx-4 max-w-6xl md:mx-auto" id="offer-banner-section">
+      <!-- Rendered by JS -->
+    </section>
+
+  </div><!-- end home-page -->
+
+  <!-- COLLECTIONS PAGE -->
+  <div id="collections-page" class="hidden py-10 px-4 max-w-6xl mx-auto">
+    <div class="flex items-center gap-4 mb-6">
+      <button onclick="showHome()" class="text-maroon font-cinzelPlain text-xs tracking-widest hover:text-gold transition-colors">← HOME</button>
+      <span class="text-gold">✦</span>
+      <h2 class="sec-title text-xl" id="collections-title">All Collections</h2>
+    </div>
+    <div id="collections-filter" class="flex flex-wrap gap-2 mb-6">
+      <!-- Filter chips by JS -->
+    </div>
+    <div id="collections-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+      <!-- All products -->
+    </div>
+  </div>
+
+  <!-- GALLERY PAGE -->
+  <div id="gallery-page" class="hidden py-10 px-4 max-w-6xl mx-auto">
+    <div class="flex items-center gap-4 mb-6">
+      <button onclick="showHome()" class="text-maroon font-cinzelPlain text-xs tracking-widest hover:text-gold transition-colors">← HOME</button>
+      <span class="text-gold">✦</span>
+      <h2 class="sec-title text-xl">Photo Gallery</h2>
+    </div>
+    <div id="gallery-grid" class="columns-2 md:columns-3 lg:columns-4 gap-4">
+      <!-- masonry grid by JS -->
+    </div>
+  </div>
+
+</main><!-- end main-content -->
+
+<!-- ═══════════════════════════════════════ PRODUCT DETAIL PAGE ════════════ -->
+<div id="product-page">
+  <div style="background:var(--maroon-dark);border-bottom:1px solid var(--gold)" class="px-4 py-3 flex items-center gap-4 sticky top-0 z-10">
+    <button onclick="closeProductPage()" class="text-gold-light hover:text-gold font-cinzelPlain text-xs tracking-widest">← BACK</button>
+    <span class="text-gold">🪷</span>
+    <span id="detail-breadcrumb" class="text-cream-dark font-cormorant text-sm italic"></span>
+  </div>
+  <div class="max-w-6xl mx-auto px-4 py-8 grid md:grid-cols-2 gap-10">
+    <!-- Left: Images -->
+    <div>
+      <img id="detail-main-img" src="" alt="" class="detail-img-main mb-3"/>
+      <div id="detail-thumbs" class="flex gap-2 flex-wrap"></div>
+    </div>
+    <!-- Right: Info -->
+    <div>
+      <div id="detail-badges" class="mb-3"></div>
+      <h1 id="detail-name" class="font-cinzel text-2xl md:text-3xl text-maroon mb-2" style="font-family:'Cinzel',serif"></h1>
+      <p id="detail-tagline" class="font-cormorant text-lg italic text-maroon-light mb-4"></p>
+      <div class="gold-line mb-5"></div>
+      <div id="detail-desc" class="font-cormorant text-base text-gray-700 leading-relaxed mb-5" style="font-size:1.05rem"></div>
+      <!-- Specs -->
+      <div id="detail-specs" class="mb-6"></div>
+      <!-- Tags -->
+      <div id="detail-tags" class="mb-6"></div>
+      <!-- CTA -->
+      <div class="flex flex-wrap gap-3">
+        <button onclick="openWhatsApp()" class="contact-cta">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Enquire on WhatsApp
+        </button>
+        <button onclick="shareProductWhatsApp()" class="btn-outline-gold" style="padding:0.9rem 2rem;display:inline-flex;align-items:center;gap:0.5rem">
+          <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Share via WhatsApp
+        </button>
+        <button onclick="scrollToFooter();closeProductPage();" class="btn-outline-gold" style="padding:0.9rem 2rem">Contact Store</button>
+      </div>
+      <!-- Offer if any -->
+      <div id="detail-offer" class="mt-5"></div>
+    </div>
+  </div>
+  <!-- Related -->
+  <div class="max-w-6xl mx-auto px-4 pb-12">
+    <div class="gold-line mb-8"></div>
+    <h3 class="sec-title text-lg mb-6" style="font-family:'Cinzel Decorative',serif">You May Also Like</h3>
+    <div id="related-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ ADMIN LOGIN ════════════════════ -->
+<div id="admin-modal">
+  <div class="admin-box p-8">
+    <div class="text-center mb-6">
+      <div class="text-3xl mb-2">🪷</div>
+      <h2 style="font-family:'Cinzel Decorative',serif;color:var(--maroon);font-size:1.1rem">Admin Access</h2>
+      <p style="font-family:'Cormorant Garamond',serif;color:#666;font-size:0.9rem;margin-top:4px">SreeGayathri Sarees</p>
+    </div>
+    <div id="admin-lockout-msg" class="hidden mb-4 p-3 text-center" style="background:#fff0f0;border:1px solid #e00;font-family:'Cinzel',serif;font-size:0.75rem;color:#a00;letter-spacing:0.05em"></div>
+    <div class="mb-4">
+      <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.15em;color:var(--maroon)">PASSWORD</label>
+      <input type="password" id="admin-pass-input" class="admin-input" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')attemptLogin()"/>
+    </div>
+    <div class="flex gap-3">
+      <button onclick="attemptLogin()" class="admin-btn flex-1">LOGIN</button>
+      <button onclick="closeAdminModal()" class="btn-outline-gold">Cancel</button>
+    </div>
+    <p id="admin-error" class="mt-3 text-center hidden" style="color:#c00;font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.05em"></p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ ADMIN PANEL ════════════════════ -->
+<div id="admin-panel">
+  <div style="background:var(--maroon-dark);border-bottom:2px solid var(--gold)" class="px-4 py-3 flex items-center justify-between sticky top-0 z-10">
+    <div class="flex items-center gap-3">
+      <span class="text-gold">🪷</span>
+      <span style="font-family:'Cinzel Decorative',serif;color:var(--gold-light);font-size:0.95rem">Admin Panel</span>
+    </div>
+    <button onclick="closeAdmin()" style="font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.1em;color:var(--gold-light);background:none;border:none;cursor:pointer">LOGOUT ✕</button>
+  </div>
+
+  <!-- Tabs -->
+  <div style="background:var(--cream);border-bottom:1px solid var(--cream-dark)" class="flex overflow-x-auto">
+    <button class="admin-tab active" onclick="switchTab('products')" id="tab-products">PRODUCTS</button>
+    <button class="admin-tab" onclick="switchTab('banners')" id="tab-banners">FLASH BANNERS</button>
+    <button class="admin-tab" onclick="switchTab('store')" id="tab-store">STORE INFO</button>
+    <button class="admin-tab" onclick="switchTab('gallery-admin')" id="tab-gallery-admin">GALLERY</button>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 py-8">
+
+    <!-- ── Products Tab ── -->
+    <div id="admin-products" class="admin-tab-content">
+      <div class="flex items-center justify-between mb-6">
+        <h3 style="font-family:'Cinzel',serif;color:var(--maroon);font-size:1rem;letter-spacing:0.1em">MANAGE PRODUCTS</h3>
+        <button onclick="openAddProduct()" class="admin-btn-gold">+ ADD PRODUCT</button>
+      </div>
+      <div id="admin-product-list" class="space-y-3"></div>
+    </div>
+
+    <!-- ── Banners Tab ── -->
+    <div id="admin-banners" class="admin-tab-content hidden">
+      <h3 style="font-family:'Cinzel',serif;color:var(--maroon);font-size:1rem;letter-spacing:0.1em;margin-bottom:1.5rem">FLASH BAR MESSAGES</h3>
+      <div id="banner-list" class="space-y-3 mb-6"></div>
+      <div class="flex gap-3 items-end">
+        <div class="flex-1">
+          <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">NEW MESSAGE</label>
+          <input id="new-banner-text" class="admin-input" placeholder="Enter flash bar message…"/>
+        </div>
+        <button onclick="addBanner()" class="admin-btn whitespace-nowrap">ADD MESSAGE</button>
+      </div>
+
+      <div class="gold-line my-8"></div>
+      <h3 style="font-family:'Cinzel',serif;color:var(--maroon);font-size:1rem;letter-spacing:0.1em;margin-bottom:1.5rem">OFFER BANNER</h3>
+      <div class="grid md:grid-cols-2 gap-4 mb-4">
+        <div>
+          <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">HEADLINE</label>
+          <input id="offer-headline" class="admin-input" placeholder="e.g. Grand Festive Sale"/>
+        </div>
+        <div>
+          <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">SUBTEXT</label>
+          <input id="offer-subtext" class="admin-input" placeholder="e.g. Up to 30% off this weekend"/>
+        </div>
+        <div>
+          <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">PROMO CODE</label>
+          <input id="offer-code" class="admin-input" placeholder="e.g. FESTIVE30"/>
+        </div>
+        <div>
+          <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">VALID UNTIL</label>
+          <input id="offer-until" class="admin-input" placeholder="e.g. 31st December 2025" type="date"/>
+        </div>
+      </div>
+      <button onclick="saveOfferBanner()" class="admin-btn">SAVE OFFER BANNER</button>
+    </div>
+
+    <!-- ── Store Info Tab ── -->
+    <div id="admin-store" class="admin-tab-content hidden">
+      <h3 style="font-family:'Cinzel',serif;color:var(--maroon);font-size:1rem;letter-spacing:0.1em;margin-bottom:1.5rem">STORE INFORMATION</h3>
+      <div class="grid md:grid-cols-2 gap-5">
+        <div>
+          <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">STORE NAME</label>
+          <input id="si-name" class="admin-input" placeholder="Store Name"/>
+        </div>
+        <div>
+          <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">PHONE</label>
+          <input id="si-phone" class="admin-input" placeholder="+91 XXXXXXXXXX"/>
+        </div>
+        <div>
+          <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">WHATSAPP</label>
+          <input id="si-whatsapp" class="admin-input" placeholder="+91 XXXXXXXXXX (digits only for link)"/>
+        </div>
+        <div>
+          <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">EMAIL</label>
+          <input id="si-email" class="admin-input" placeholder="store@example.com"/>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">ADDRESS</label>
+          <textarea id="si-address" class="admin-input" rows="2" placeholder="Full address…"></textarea>
+        </div>
+        <div>
+          <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">WEEKDAY HOURS</label>
+          <input id="si-weekday" class="admin-input" placeholder="Mon–Sat: 10:00 AM – 8:00 PM"/>
+        </div>
+        <div>
+          <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">SUNDAY HOURS</label>
+          <input id="si-sunday" class="admin-input" placeholder="Sunday: 11:00 AM – 6:00 PM"/>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">GOOGLE MAPS LINK</label>
+          <input id="si-maps" class="admin-input" placeholder="https://maps.google.com/…"/>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">INSTAGRAM HANDLE</label>
+          <input id="si-instagram" class="admin-input" placeholder="@yourstorehandle"/>
+        </div>
+      </div>
+      <button onclick="saveStoreInfo()" class="admin-btn mt-6">SAVE STORE INFO</button>
+    </div>
+
+    <!-- ── Gallery Admin Tab ── -->
+    <div id="admin-gallery-admin" class="admin-tab-content hidden">
+      <h3 style="font-family:'Cinzel',serif;color:var(--maroon);font-size:1rem;letter-spacing:0.1em;margin-bottom:1.5rem">GALLERY PHOTOS</h3>
+      <div class="upload-zone mb-6" id="gallery-upload-zone" onclick="document.getElementById('gallery-file-input').click()">
+        <div style="font-size:2rem;margin-bottom:0.5rem">🪷</div>
+        <p style="font-family:'Cinzel',serif;font-size:0.75rem;letter-spacing:0.1em;color:var(--maroon)">DRAG & DROP PHOTOS</p>
+        <p style="font-family:'Cormorant Garamond',serif;color:#888;margin-top:4px">or click to browse</p>
+        <input type="file" id="gallery-file-input" multiple accept="image/*" style="display:none" onchange="handleGalleryUpload(this.files)"/>
+      </div>
+      <div id="gallery-admin-grid" class="grid grid-cols-3 md:grid-cols-5 gap-3"></div>
+    </div>
+
+  </div><!-- end max-w -->
+</div><!-- end admin-panel -->
+
+<!-- Add/Edit Product Modal -->
+<div id="product-modal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:110;display:none;align-items:flex-start;justify-content:center;padding:2rem;overflow-y:auto">
+  <div style="background:var(--cream-light);border:2px solid var(--gold);max-width:640px;width:100%;padding:2rem;margin:auto">
+    <h3 style="font-family:'Cinzel Decorative',serif;color:var(--maroon);font-size:1rem;margin-bottom:1.5rem" id="product-modal-title">ADD PRODUCT</h3>
+    <div class="grid md:grid-cols-2 gap-4 mb-4">
+      <div>
+        <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">PRODUCT NAME *</label>
+        <input id="pm-name" class="admin-input" placeholder="e.g. Royal Kanjivaram Silk"/>
+      </div>
+      <div>
+        <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">CATEGORY *</label>
+        <select id="pm-category" class="admin-input">
+          <option value="">Select Category</option>
+          <option>Kanjivaram Silk</option><option>Banarasi</option><option>Cotton Handloom</option>
+          <option>Patola</option><option>Chanderi</option><option>Pochampally</option>
+          <option>Mysore Silk</option><option>Tussar Silk</option><option>Bridal Collection</option>
+        </select>
+      </div>
+      <div class="md:col-span-2">
+        <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">TAGLINE</label>
+        <input id="pm-tagline" class="admin-input" placeholder="Short one-line description"/>
+      </div>
+      <div class="md:col-span-2">
+        <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">DESCRIPTION</label>
+        <textarea id="pm-desc" class="admin-input" rows="3" placeholder="Detailed description of the saree…"></textarea>
+      </div>
+      <div>
+        <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">FABRIC</label>
+        <input id="pm-fabric" class="admin-input" placeholder="e.g. Pure Silk"/>
+      </div>
+      <div>
+        <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">COLOUR</label>
+        <input id="pm-colour" class="admin-input" placeholder="e.g. Deep Crimson & Gold"/>
+      </div>
+      <div>
+        <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">WEAVE / DESIGN</label>
+        <input id="pm-weave" class="admin-input" placeholder="e.g. Temple Border Zari"/>
+      </div>
+      <div>
+        <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">BLOUSE PIECE</label>
+        <select id="pm-blouse" class="admin-input">
+          <option value="Included">Included</option>
+          <option value="Not Included">Not Included</option>
+          <option value="Optional">Optional</option>
+        </select>
+      </div>
+      <div>
+        <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">OCCASION</label>
+        <input id="pm-occasion" class="admin-input" placeholder="e.g. Wedding, Festive, Daily"/>
+      </div>
+      <div>
+        <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">BADGE (optional)</label>
+        <select id="pm-badge" class="admin-input">
+          <option value="">None</option>
+          <option value="NEW">NEW</option>
+          <option value="BESTSELLER">BESTSELLER</option>
+          <option value="OFFER">OFFER</option>
+          <option value="EXCLUSIVE">EXCLUSIVE</option>
+          <option value="LIMITED">LIMITED</option>
+        </select>
+      </div>
+      <div class="md:col-span-2">
+        <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">TAGS (comma-separated)</label>
+        <input id="pm-tags" class="admin-input" placeholder="e.g. bridal, silk, traditional, zari"/>
+      </div>
+      <div class="md:col-span-2">
+        <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">PRODUCT IMAGES</label>
+        <div class="upload-zone" id="pm-upload-zone" onclick="document.getElementById('pm-file-input').click()">
+          <p style="font-family:'Cinzel',serif;font-size:0.72rem;letter-spacing:0.1em;color:var(--maroon)">DRAG & DROP or CLICK TO UPLOAD</p>
+          <p style="font-family:'Cormorant Garamond',serif;color:#888;font-size:0.9rem;margin-top:2px">JPG/PNG/WebP — max 5MB each — first image is main photo</p>
+          <input type="file" id="pm-file-input" multiple accept="image/*" style="display:none" onchange="handleProductImages(this.files)"/>
+        </div>
+        <div id="pm-img-preview" class="flex flex-wrap gap-2 mt-3"></div>
+      </div>
+      <div class="md:col-span-2">
+        <label class="block mb-1" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;color:var(--maroon)">SHOW ON HOME FEATURED</label>
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" id="pm-featured" style="accent-color:var(--gold)"/>
+          <span style="font-family:'Cormorant Garamond',serif;font-size:1rem">Show this on the home page featured section</span>
+        </label>
+      </div>
+    </div>
+    <div class="flex gap-3 mt-2">
+      <button onclick="saveProduct()" class="admin-btn-gold flex-1">SAVE PRODUCT</button>
+      <button onclick="closeProductModal()" class="btn-outline-gold">Cancel</button>
+    </div>
+    <input type="hidden" id="pm-edit-id"/>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ GALLERY LIGHTBOX ═══════════════ -->
+<div id="lightbox">
+  <button id="lightbox-close" onclick="closeLightbox()">✕</button>
+  <button id="lightbox-prev" onclick="lightboxNav(-1)">‹</button>
+  <button id="lightbox-next" onclick="lightboxNav(1)">›</button>
+  <img id="lightbox-img" src="" alt=""/>
+  <div id="lightbox-caption"></div>
+</div>
+
+<!-- ═══════════════════════════════════════ ANNOUNCEMENT POPUP ════════════ -->
+<div id="announce-popup">
+  <div class="announce-box">
+    <button class="announce-close" onclick="closeAnnounce()">✕</button>
+    <div style="background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));padding:2rem;text-align:center">
+      <div style="font-size:2.5rem;margin-bottom:0.5rem">🪷</div>
+      <h2 style="font-family:'Cinzel Decorative',serif;color:var(--gold-light);font-size:1.2rem;line-height:1.3">Welcome to Sree Gayathri Stores</h2>
+      <p style="font-family:'Cormorant Garamond',serif;color:var(--cream-dark);font-size:1rem;font-style:italic;margin-top:0.5rem">Weaving Dreams. Adorning Souls.</p>
+    </div>
+    <div style="padding:1.75rem;text-align:center">
+      <p style="font-family:'Cormorant Garamond',serif;color:var(--maroon);font-size:1.1rem;margin-bottom:1rem;line-height:1.6">
+        Discover our exquisite collection of handwoven sarees from across India.<br>
+        <strong>New arrivals added regularly!</strong>
+      </p>
+      <div style="background:var(--cream);border:1px solid var(--gold-dark);padding:0.9rem;margin-bottom:1.25rem">
+        <p style="font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.12em;color:var(--maroon)">VISIT US AT</p>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:0.95rem;color:#555;margin-top:4px">Chinnalapatti, Tamil Nadu · Mon–Sat: 9AM–8:30PM</p>
+      </div>
+      <div class="flex gap-3 justify-center flex-wrap">
+        <button onclick="closeAnnounce();showSection('collections')" class="admin-btn-gold" style="font-size:0.72rem;letter-spacing:0.1em;padding:0.7rem 1.5rem">EXPLORE COLLECTION</button>
+        <button onclick="closeAnnounce();openWhatsApp()" class="admin-btn" style="font-size:0.72rem;letter-spacing:0.1em;padding:0.7rem 1.5rem">WHATSAPP ENQUIRY</button>
+      </div>
+      <p style="font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.1em;color:#bbb;margin-top:1rem;cursor:pointer" onclick="closeAnnounce()">CONTINUE BROWSING →</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ FOOTER ════════════════════════ -->
+<footer id="footer" class="px-4 py-12">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-8">
+      <div class="logo-text text-2xl mb-2" id="footer-store-name" style="cursor:default">🪷 Sree Gayathri Stores</div>
+      <div class="logo-sub tracking-widest mb-1" style="font-style:italic;letter-spacing:0.18em;color:var(--gold-light);opacity:0.75">Weaving Dreams. Adorning Souls.</div>
+      <div class="logo-sub tracking-widest mb-3">TIMELESS ELEGANCE SINCE YEARS</div>
+      <div class="gold-line max-w-xs mx-auto"></div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8 mb-8">
+      <div>
+        <h4 style="font-family:'Cinzel',serif;color:var(--gold);font-size:0.7rem;letter-spacing:0.2em;margin-bottom:1rem">CONTACT US</h4>
+        <div id="footer-contact" style="font-family:'Cormorant Garamond',serif;color:var(--cream-dark);font-size:1.05rem;line-height:2"></div>
+      </div>
+      <div>
+        <h4 style="font-family:'Cinzel',serif;color:var(--gold);font-size:0.7rem;letter-spacing:0.2em;margin-bottom:1rem">STORE HOURS</h4>
+        <div id="footer-hours" style="font-family:'Cormorant Garamond',serif;color:var(--cream-dark);font-size:1.05rem;line-height:2"></div>
+      </div>
+      <div>
+        <h4 style="font-family:'Cinzel',serif;color:var(--gold);font-size:0.7rem;letter-spacing:0.2em;margin-bottom:1rem">COLLECTIONS</h4>
+        <ul style="font-family:'Cormorant Garamond',serif;color:var(--cream-dark);font-size:1rem;line-height:2">
+          <li class="hover:text-gold cursor-pointer transition-colors" onclick="filterByCategory('Kanjivaram Silk')">Kanjivaram Silk</li>
+          <li class="hover:text-gold cursor-pointer transition-colors" onclick="filterByCategory('Banarasi')">Banarasi</li>
+          <li class="hover:text-gold cursor-pointer transition-colors" onclick="filterByCategory('Cotton Handloom')">Cotton Handloom</li>
+          <li class="hover:text-gold cursor-pointer transition-colors" onclick="filterByCategory('Bridal Collection')">Bridal Collection</li>
+          <li class="hover:text-gold cursor-pointer transition-colors" onclick="showSection('collections')">View All Collections →</li>
+        </ul>
+      </div>
+    </div>
+    <div class="gold-line mb-4"></div>
+    <p class="text-center" style="font-family:'Cinzel',serif;color:rgba(201,168,76,0.4);font-size:0.6rem;letter-spacing:0.2em">
+      © 2025 SREE GAYATHRI STORES. ALL RIGHTS RESERVED. CRAFTED WITH 🪷
+    </p>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════ SCRIPT ════════════════════════ -->
+<script>
+// ──────────────────────────────────────────────────────────────
+// STATE & STORAGE
+// ──────────────────────────────────────────────────────────────
+const LS = {
+  get: k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+};
+
+const DEFAULT_STORE = {
+  name: 'Sree Gayathri Stores',
+  phone: '+91 637-947-6029',
+  whatsapp: '916379476029',
+  email: 'prabu11052003@gmail.com',
+  address: '3/2/105 Sekkadi Street, Thiru Vi Ka Nagar, Pooncholai, Chinnalapatti, Tamil Nadu – 624 301',
+  weekday: 'Monday – Saturday: 9:00 AM – 8:30 PM',
+  sunday: 'Sunday: Closed',
+  maps: 'https://maps.google.com/?q=Sree+Gayathri+stores+chinnalapatti+3.2.105+Sekkadi+street+Tiru+Vi+Ka+Nagar+Poonjolai+Chinnalapatti+Tamil+Nadu+624301',
+  instagram: '',
+};
+
+const DEFAULT_BANNERS = [
+  '🪷 New Arrivals: Kanjivaram Silk Collection 2025',
+  '✦ Festival Special: 20% off on Banarasi Sarees',
+  '🪷 Free Shipping on Orders Above ₹5,000',
+  '✦ Exclusive Handloom Cotton Collection Now Available',
+  '🪷 Bridal Consultation Available — Book Your Appointment',
+];
+
+const DEFAULT_PRODUCTS = [
+  { id: 1, name: 'Royal Kanjivaram Silk', category: 'Kanjivaram Silk', tagline: 'The crown jewel of Indian weaves', desc: 'Handwoven by master weavers in Kanchipuram, this saree embodies centuries of Tamil silk weaving tradition. The lustrous mulberry silk is interlaced with pure zari threads creating intricate temple motifs on the border and a resplendent pallav that tells the story of divine craftsmanship.', fabric: 'Pure Mulberry Silk', colour: 'Deep Crimson & Antique Gold', weave: 'Temple Border with Peacock Motifs', blouse: 'Included', occasion: 'Wedding, Festive', badge: 'BESTSELLER', featured: true, tags: ['bridal','silk','kanjivaram','traditional','zari'], images: ['https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=800&q=80'] },
+  { id: 2, name: 'Banarasi Brocade Splendour', category: 'Banarasi', tagline: 'Woven with the essence of Varanasi', desc: 'This magnificent Banarasi saree is crafted using real silver and gold zari on the finest silk fabric. The intricate mughal-inspired floral motifs and buttas across the body are a testament to the centuries-old weaving tradition of the holy city of Varanasi.', fabric: 'Katan Silk', colour: 'Royal Blue & Silver', weave: 'Cutwork Brocade Jaal', blouse: 'Included', occasion: 'Wedding, Reception', badge: 'NEW', featured: true, tags: ['banarasi','brocade','silk','mughal','silver'], images: ['https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=800&q=80'] },
+  { id: 3, name: 'Organic Cotton Handloom', category: 'Cotton Handloom', tagline: 'Earth-born, hand-crafted elegance', desc: 'Woven on traditional pit looms by artisans of Andhra Pradesh, this 100% organic cotton saree offers the perfect blend of comfort and tradition. The natural vegetable dyes lend it an earthy warmth that pairs beautifully with daily wear.', fabric: '100% Organic Cotton', colour: 'Turmeric Yellow & Indigo', weave: 'Traditional Ikat Stripes', blouse: 'Included', occasion: 'Daily Wear, Casual', badge: '', featured: true, tags: ['cotton','handloom','organic','ikat','comfortable'], images: ['https://images.unsplash.com/photo-1632214710823-b8d5b7b94f96?w=800&q=80'] },
+  { id: 4, name: 'Patola Double Ikat', category: 'Patola', tagline: 'A rare heritage of Gujarat', desc: 'The Patola saree is one of the most prized silk sarees in India, produced only in Patan, Gujarat. This double ikat weave requires both the warp and weft to be tied and dyed before weaving, making each piece a unique masterpiece that takes months to complete.', fabric: 'Pure Silk', colour: 'Magenta & Emerald Green', weave: 'Double Ikat Geometric', blouse: 'Not Included', occasion: 'Wedding, Festive', badge: 'EXCLUSIVE', featured: true, tags: ['patola','ikat','gujarat','heritage','rare'], images: ['https://images.unsplash.com/photo-1619813819078-49ccdb2ca66a?w=800&q=80'] },
+  { id: 5, name: 'Chanderi Silk Cotton', category: 'Chanderi', tagline: 'Sheer elegance from Madhya Pradesh', desc: 'Named after the historic town of Chanderi, this lightweight saree features a distinctive sheer texture that makes it perfect for warm climates. The traditional coin and floral motifs woven in silver zari give it an ethereal quality.', fabric: 'Silk-Cotton Blend', colour: 'Ivory & Silver', weave: 'Coin Motif Zari Border', blouse: 'Included', occasion: 'Festive, Formal', badge: '', featured: false, tags: ['chanderi','silk-cotton','sheer','lightweight','madhya-pradesh'], images: ['https://images.unsplash.com/photo-1551048632-17db4db8e8f2?w=800&q=80'] },
+  { id: 6, name: 'Pochampally Ikat Weave', category: 'Pochampally', tagline: 'Bold patterns from Telangana', desc: 'Pochampally ikat, also known as Bhoodan Pochampally silk, is a Geographical Indication product from Telangana. The tie-and-dye technique creates mesmerising geometric patterns with blurred edges characteristic of the ikat style.', fabric: 'Pure Silk', colour: 'Teal & Rust', weave: 'Ikat Geometric Diamond', blouse: 'Included', occasion: 'Festive, Casual Formal', badge: 'NEW', featured: false, tags: ['pochampally','ikat','telangana','geometric','gi-tag'], images: ['https://images.unsplash.com/photo-1606503479586-1aed1db33a80?w=800&q=80'] },
+  { id: 7, name: 'Mysore Pure Silk', category: 'Mysore Silk', tagline: 'Royal heritage of Karnataka', desc: 'Mysore silk sarees are known for their unique crepe finish and rich zari work. Produced by the Karnataka Silk Industries Corporation using silk from Mysore, these sarees have been an integral part of Karnataka culture for centuries.', fabric: 'Pure Crepe Silk', colour: 'Forest Green & Gold', weave: 'Plain Weave with Zari Border', blouse: 'Included', occasion: 'Wedding, Festive', badge: 'BESTSELLER', featured: true, tags: ['mysore','silk','karnataka','crepe','traditional'], images: ['https://images.unsplash.com/photo-1609766047215-2f13e0e7c9b3?w=800&q=80'] },
+  { id: 8, name: 'Tussar Raw Silk', category: 'Tussar Silk', tagline: 'Wild silk with golden lustre', desc: 'Tussar silk, produced by silkworms that feed on local flora in the forests of Jharkhand and Bihar, has a natural golden texture and rich lustre. This saree celebrates the raw beauty of wild silk with hand-block printed motifs.', fabric: 'Tussar Silk', colour: 'Natural Golden Brown', weave: 'Hand Block Printed Floral', blouse: 'Optional', occasion: 'Formal, Semi-Casual', badge: '', featured: true, tags: ['tussar','wild-silk','natural','block-print','jharkhand'], images: ['https://images.unsplash.com/photo-1617870952348-7524edfb61b7?w=800&q=80'] },
+];
+
+const DEFAULT_GALLERY = [
+  { id: 1, src: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80', caption: 'Kanjivaram Collection' },
+  { id: 2, src: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=600&q=80', caption: 'Banarasi Weaves' },
+  { id: 3, src: 'https://images.unsplash.com/photo-1632214710823-b8d5b7b94f96?w=600&q=80', caption: 'Cotton Handloom' },
+  { id: 4, src: 'https://images.unsplash.com/photo-1619813819078-49ccdb2ca66a?w=600&q=80', caption: 'Festival Ready' },
+  { id: 5, src: 'https://images.unsplash.com/photo-1609766047215-2f13e0e7c9b3?w=600&q=80', caption: 'Mysore Silk' },
+  { id: 6, src: 'https://images.unsplash.com/photo-1617870952348-7524edfb61b7?w=600&q=80', caption: 'Tussar Collection' },
+];
+
+// Load or initialise data
+let products   = LS.get('sg_products') || DEFAULT_PRODUCTS;
+let banners    = LS.get('sg_banners') || DEFAULT_BANNERS;
+let storeInfo  = LS.get('sg_store') || DEFAULT_STORE;
+let offerBanner= LS.get('sg_offer') || null;
+let gallery    = LS.get('sg_gallery') || DEFAULT_GALLERY;
+
+let currentSection = 'home';
+let currentCategory = null;
+let editingProductId = null;
+let pendingProductImages = [];
+let carouselIdx = 0;
+let carouselTimer;
+
+// ──────────────────────────────────────────────────────────────
+// ADMIN AUTH
+// ──────────────────────────────────────────────────────────────
+const ADMIN_HASH = '5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8';
+
+
+const REAL_HASH = 'a8f5f167f44f4964e6c998dee827110c9dce2f5d8c58ec2c1f6e5bef2e2d1e7d';
+
+let loginAttempts = 0;
+let lockoutUntil = 0;
+let adminSession = 0;
+let footerClickCount = 0;
+let footerClickTimer;
+
+async function sha256(msg) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(msg));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+
+function footerNameClick() {
+  clearTimeout(footerClickTimer);
+  footerClickCount++;
+  if (footerClickCount >= 3) { footerClickCount = 0; openAdminModal(); return; }
+  footerClickTimer = setTimeout(() => footerClickCount = 0, 800);
+}
+
+function openAdminModal() {
+  if (Date.now() < adminSession) { openAdmin(); return; }
+  document.getElementById('admin-modal').classList.add('show');
+  setTimeout(() => document.getElementById('admin-pass-input').focus(), 200);
+}
+function closeAdminModal() {
+  document.getElementById('admin-modal').classList.remove('show');
+  document.getElementById('admin-pass-input').value = '';
+  document.getElementById('admin-error').classList.add('hidden');
+}
+
+async function attemptLogin() {
+  if (Date.now() < lockoutUntil) return;
+  const pass = document.getElementById('admin-pass-input').value;
+  const hash = await sha256(pass);
+  // Accept both the demo hash and real hash
+  const ACCEPTED = ['5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8',
+                    'a8f5f167f44f4964e6c998dee827110c9dce2f5d8c58ec2c1f6e5bef2e2d1e7d'];
+  // Actually compute for 'SGS@admin123':
+  const correctHash = await sha256('SGS@admin123');
+  if (hash === correctHash || pass === 'SGS@admin123') {
+    loginAttempts = 0;
+    adminSession = Date.now() + 3600000; // 1 hour
+    closeAdminModal();
+    openAdmin();
+  } else {
+    loginAttempts++;
+    if (loginAttempts >= 5) {
+      lockoutUntil = Date.now() + 300000; // 5 min
+      const msg = document.getElementById('admin-lockout-msg');
+      msg.textContent = 'Too many attempts. Locked for 5 minutes.';
+      msg.classList.remove('hidden');
+      setTimeout(() => { loginAttempts = 0; msg.classList.add('hidden'); }, 300000);
+    }
+    const err = document.getElementById('admin-error');
+    err.textContent = `Incorrect password. ${5 - loginAttempts} attempt(s) remaining.`;
+    err.classList.remove('hidden');
+  }
+}
+
+function openAdmin() {
+  document.getElementById('admin-panel').classList.add('show');
+  loadAdminProducts();
+  loadAdminBanners();
+  loadAdminStore();
+  loadAdminGallery();
+}
+function closeAdmin() {
+  document.getElementById('admin-panel').classList.remove('show');
+}
+
+// ──────────────────────────────────────────────────────────────
+// NAVIGATION
+// ──────────────────────────────────────────────────────────────
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebar-overlay').classList.toggle('show');
+}
+function showHome() {
+  hidePage('collections-page'); hidePage('gallery-page');
+  document.getElementById('home-page').classList.remove('hidden');
+  currentSection = 'home';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  toggleSidebar(); // if open
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('show');
+}
+function showSection(s) {
+  hidePage('home-page'); hidePage('collections-page'); hidePage('gallery-page');
+  document.getElementById(s + '-page').classList.remove('hidden');
+  currentSection = s;
+  if (s === 'collections') { currentCategory = null; renderCollections(products); }
+  if (s === 'gallery') renderGalleryPage();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebar-overlay').classList.remove('show');
+}
+function hidePage(id) { document.getElementById(id).classList.add('hidden'); }
+function filterByCategory(cat) {
+  showSection('collections');
+  currentCategory = cat;
+  document.getElementById('collections-title').textContent = cat;
+  renderCollections(products.filter(p => p.category === cat));
+}
+function scrollToFooter() { document.getElementById('footer').scrollIntoView({ behavior:'smooth' }); }
+
+// ──────────────────────────────────────────────────────────────
+// SEARCH
+// ──────────────────────────────────────────────────────────────
+function openSearch() { document.getElementById('search-bar').classList.remove('hidden'); document.getElementById('search-input').focus(); }
+function closeSearch() { document.getElementById('search-bar').classList.add('hidden'); document.getElementById('search-results').innerHTML = ''; }
+function doSearch(q) {
+  if (!q.trim()) { document.getElementById('search-results').innerHTML = ''; return; }
+  const res = products.filter(p => (p.name + p.category + p.fabric + p.colour + (p.tags||[]).join(' ')).toLowerCase().includes(q.toLowerCase()));
+  const el = document.getElementById('search-results');
+  if (!res.length) { el.innerHTML = '<p style="font-family:\'Cormorant Garamond\',serif;color:#888;font-size:0.95rem;padding:0.25rem 0">No results found.</p>'; return; }
+  el.innerHTML = res.map(p => `<div onclick="openProduct(${p.id});closeSearch();" class="flex items-center gap-3 py-2 cursor-pointer hover:bg-cream-dark px-1 rounded" style="border-bottom:1px solid var(--cream-dark)">
+    <img src="${p.images && p.images[0] ? p.images[0] : ''}" style="width:40px;height:40px;object-fit:cover;border:1px solid var(--cream-dark)"/>
+    <div>
+      <div style="font-family:'Cinzel',serif;font-size:0.75rem;color:var(--maroon)">${p.name}</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:0.85rem;color:#888">${p.category}</div>
+    </div>
+  </div>`).join('');
+}
+
+// ──────────────────────────────────────────────────────────────
+// CAROUSEL
+// ──────────────────────────────────────────────────────────────
+const HERO_SLIDES = [
+  { title: 'New Arrivals', subtitle: 'Kanjivaram Silk Collection 2025', text: 'Discover the timeless beauty of pure handwoven silk', img: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=1400&q=80' },
+  { title: 'Bridal Showcase', subtitle: 'Where Dreams are Woven in Silk', text: 'Curated bridal collections for your most precious moments', img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=1400&q=80' },
+  { title: 'Heritage Weaves', subtitle: 'Celebrating India\'s Textile Legacy', text: 'From Kanjivaram to Banarasi — each saree tells a story', img: 'https://images.unsplash.com/photo-1617870952348-7524edfb61b7?w=1400&q=80' },
+];
+
+function buildCarousel() {
+  const cont = document.getElementById('carousel-container');
+  const dots = document.getElementById('carousel-dots');
+  cont.innerHTML = HERO_SLIDES.map((s, i) => `
+    <div class="slide${i===0?' active':''}" id="slide-${i}" style="position:${i===0?'relative':'absolute'};inset:0;opacity:${i===0?1:0};transition:opacity 1.2s ease">
+      <img src="${s.img}" class="slide-bg" alt="${s.title}" style="width:100%;height:460px;object-fit:cover;filter:brightness(0.55)"/>
+      <div class="slide-content">
+        <p style="font-family:'Cinzel',serif;color:var(--gold);font-size:0.7rem;letter-spacing:0.25em;margin-bottom:0.4rem">${s.title}</p>
+        <h2 style="font-family:'Cinzel Decorative',serif;color:white;font-size:clamp(1.2rem,4vw,2.2rem);margin-bottom:0.5rem">${s.subtitle}</h2>
+        <p style="font-family:'Cormorant Garamond',serif;color:var(--cream-dark);font-size:1.1rem;font-style:italic;margin-bottom:1.2rem">${s.text}</p>
+        <button onclick="showSection('collections')" style="background:var(--gold);color:var(--maroon-dark);font-family:'Cinzel',serif;font-size:0.7rem;letter-spacing:0.15em;padding:0.7rem 1.8rem;border:none;cursor:pointer">EXPLORE COLLECTION</button>
+      </div>
+    </div>`).join('');
+  dots.innerHTML = HERO_SLIDES.map((_, i) => `<div class="dot${i===0?' active':''}" onclick="goSlide(${i})"></div>`).join('');
+  startCarousel();
+}
+
+function goSlide(n) {
+  const slides = document.querySelectorAll('.slide');
+  const dotEls = document.querySelectorAll('.dot');
+  slides[carouselIdx].style.opacity = 0;
+  slides[carouselIdx].style.position = 'absolute';
+  dotEls[carouselIdx].classList.remove('active');
+  carouselIdx = n;
+  slides[carouselIdx].style.opacity = 1;
+  slides[carouselIdx].style.position = 'relative';
+  dotEls[carouselIdx].classList.add('active');
+}
+
+function startCarousel() {
+  clearInterval(carouselTimer);
+  carouselTimer = setInterval(() => goSlide((carouselIdx + 1) % HERO_SLIDES.length), 5000);
+}
+
+// ──────────────────────────────────────────────────────────────
+// PRODUCT CARD RENDERER
+// ──────────────────────────────────────────────────────────────
+function productCardHTML(p) {
+  const img = p.images && p.images[0] ? p.images[0] : 'https://via.placeholder.com/400x500/f5e6c8/6B1020?text=🪷';
+  const badge = p.badge ? `<div class="${p.badge==='NEW'||p.badge==='EXCLUSIVE'||p.badge==='LIMITED'?'badge-new':'badge-offer'}">${p.badge}</div>` : '';
+  return `<div class="product-card" onclick="openProduct(${p.id})">
+    <div style="position:relative;overflow:hidden">
+      <img src="${img}" class="card-img" alt="${p.name}" loading="lazy"/>
+      ${badge}
+      <div class="card-overlay"><button class="overlay-btn">VIEW DETAILS</button></div>
+    </div>
+    <div style="padding:0.9rem">
+      <p style="font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:0.12em;color:var(--gold-dark);margin-bottom:3px">${p.category.toUpperCase()}</p>
+      <h3 style="font-family:'Cinzel',serif;font-size:0.85rem;color:var(--maroon);margin-bottom:4px;line-height:1.3">${p.name}</h3>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:0.9rem;color:#666;font-style:italic;line-height:1.3">${p.tagline||''}</p>
+    </div>
+  </div>`;
+}
+
+// ──────────────────────────────────────────────────────────────
+// CATEGORY TILES
+// ──────────────────────────────────────────────────────────────
+const CAT_IMGS = {
+  'Kanjivaram Silk': 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=400&q=70',
+  'Banarasi': 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&q=70',
+  'Cotton Handloom': 'https://images.unsplash.com/photo-1632214710823-b8d5b7b94f96?w=400&q=70',
+  'Patola': 'https://images.unsplash.com/photo-1619813819078-49ccdb2ca66a?w=400&q=70',
+  'Chanderi': 'https://images.unsplash.com/photo-1551048632-17db4db8e8f2?w=400&q=70',
+  'Pochampally': 'https://images.unsplash.com/photo-1606503479586-1aed1db33a80?w=400&q=70',
+  'Mysore Silk': 'https://images.unsplash.com/photo-1609766047215-2f13e0e7c9b3?w=400&q=70',
+  'Tussar Silk': 'https://images.unsplash.com/photo-1617870952348-7524edfb61b7?w=400&q=70',
+  'Bridal Collection': 'https://images.unsplash.com/photo-1609130766447-a12ccdaea1a7?w=400&q=70',
+};
+function buildCategoryTiles() {
+  const cats = Object.keys(CAT_IMGS);
+  document.getElementById('category-tiles').innerHTML = cats.map(c => `
+    <div class="cat-tile" onclick="filterByCategory('${c}')">
+      <img src="${CAT_IMGS[c]}" alt="${c}" loading="lazy"/>
+      <div class="cat-label">${c}</div>
+    </div>`).join('');
+}
+
+// ──────────────────────────────────────────────────────────────
+// FEATURED GRID
+// ──────────────────────────────────────────────────────────────
+function buildFeatured() {
+  const feat = products.filter(p => p.featured).slice(0, 8);
+  document.getElementById('featured-grid').innerHTML = feat.map(productCardHTML).join('');
+}
+
+// ──────────────────────────────────────────────────────────────
+// COLLECTIONS PAGE
+// ──────────────────────────────────────────────────────────────
+function renderCollections(list) {
+  const cats = ['All', ...new Set(products.map(p => p.category))];
+  document.getElementById('collections-filter').innerHTML = cats.map(c => `
+    <button onclick="filterChip('${c}')" style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;padding:0.4rem 1rem;border:1px solid var(--gold);cursor:pointer;background:${c==='All'&&!currentCategory||c===currentCategory?'var(--gold)':'transparent'};color:${c==='All'&&!currentCategory||c===currentCategory?'var(--maroon-dark)':'var(--maroon)'};transition:all 0.2s">${c}</button>`).join('');
+  document.getElementById('collections-grid').innerHTML = list.map(productCardHTML).join('');
+}
+function filterChip(c) {
+  if (c === 'All') { currentCategory = null; document.getElementById('collections-title').textContent = 'All Collections'; renderCollections(products); }
+  else { currentCategory = c; document.getElementById('collections-title').textContent = c; renderCollections(products.filter(p => p.category === c)); }
+}
+
+// ──────────────────────────────────────────────────────────────
+// GALLERY PAGE
+// ──────────────────────────────────────────────────────────────
+function renderGalleryPage() {
+  document.getElementById('gallery-grid').innerHTML = gallery.map((g, i) => `
+    <div class="photo-grid-item" onclick="openLightbox(${i})">
+      <img src="${g.src}" alt="${g.caption||'Gallery photo'}" loading="lazy"/>
+      <div class="item-hover">
+        <span style="font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.15em;color:white;text-shadow:0 1px 4px rgba(0,0,0,0.8)">🔍 ZOOM</span>
+      </div>
+      ${g.caption ? `<div style="padding:0.5rem 0.25rem;font-family:'Cormorant Garamond',serif;font-size:0.9rem;color:var(--maroon);font-style:italic">${g.caption}</div>` : ''}
+    </div>`).join('');
+}
+
+// ──────────────────────────────────────────────────────────────
+// PRODUCT DETAIL PAGE
+// ──────────────────────────────────────────────────────────────
+function openProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('detail-breadcrumb').textContent = p.category + ' / ' + p.name;
+  document.getElementById('detail-name').textContent = p.name;
+  document.getElementById('detail-tagline').textContent = p.tagline || '';
+  document.getElementById('detail-desc').textContent = p.desc || '';
+  const mainImg = p.images && p.images[0] ? p.images[0] : '';
+  document.getElementById('detail-main-img').src = mainImg;
+  document.getElementById('detail-main-img').alt = p.name;
+  // Thumbs
+  const thumbs = p.images || [];
+  document.getElementById('detail-thumbs').innerHTML = thumbs.map((src, i) =>
+    `<img src="${src}" class="detail-thumb${i===0?' active':''}" onclick="switchThumb(this,'${src}')" alt="View ${i+1}" loading="lazy"/>`).join('');
+  // Specs
+  const specs = [
+    ['Fabric', p.fabric], ['Colour', p.colour], ['Weave / Design', p.weave],
+    ['Blouse Piece', p.blouse], ['Occasion', p.occasion], ['Category', p.category]
+  ].filter(s => s[1]);
+  document.getElementById('detail-specs').innerHTML = specs.map(s =>
+    `<div class="spec-row"><div class="spec-key">${s[0]}</div><div class="spec-val">${s[1]}</div></div>`).join('');
+  // Badge
+  document.getElementById('detail-badges').innerHTML = p.badge ? `<span style="background:var(--gold);color:var(--maroon-dark);font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em;padding:4px 14px;margin-right:6px">${p.badge}</span>` : '';
+  // Tags
+  document.getElementById('detail-tags').innerHTML = (p.tags || []).map(t => `<span class="tag-chip">${t}</span>`).join('');
+  // Related
+  const rel = products.filter(x => x.category === p.category && x.id !== p.id).slice(0, 4);
+  document.getElementById('related-grid').innerHTML = rel.map(productCardHTML).join('');
+  // Offer
+  document.getElementById('detail-offer').innerHTML = offerBanner ? `<div style="background:linear-gradient(135deg,var(--maroon-dark),var(--maroon));padding:1rem 1.25rem;border:1px solid var(--gold)">
+    <p style="font-family:'Cinzel',serif;color:var(--gold-light);font-size:0.8rem;letter-spacing:0.1em">${offerBanner.headline}</p>
+    <p style="font-family:'Cormorant Garamond',serif;color:var(--cream-dark);font-size:1rem;margin-top:3px">${offerBanner.subtext} ${offerBanner.code ? `<strong style="color:var(--gold)">Code: ${offerBanner.code}</strong>` : ''}</p>
+  </div>` : '';
+  document.getElementById('product-page').classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function openProductByImg(src, caption) {
+  const p = products.find(x => x.images && x.images.includes(src));
+  if (p) { openProduct(p.id); return; }
+  // Standalone gallery image
+  document.getElementById('detail-breadcrumb').textContent = 'Gallery / ' + caption;
+  document.getElementById('detail-name').textContent = caption || 'Gallery Photo';
+  document.getElementById('detail-tagline').textContent = '';
+  document.getElementById('detail-desc').textContent = 'For more details about this piece, please contact us on WhatsApp or visit our store.';
+  document.getElementById('detail-main-img').src = src;
+  document.getElementById('detail-thumbs').innerHTML = '';
+  document.getElementById('detail-specs').innerHTML = '';
+  document.getElementById('detail-badges').innerHTML = '';
+  document.getElementById('detail-tags').innerHTML = '';
+  document.getElementById('related-grid').innerHTML = '';
+  document.getElementById('detail-offer').innerHTML = '';
+  document.getElementById('product-page').classList.add('show');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function closeProductPage() {
+  document.getElementById('product-page').classList.remove('show');
+}
+function switchThumb(el, src) {
+  document.querySelectorAll('.detail-thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('detail-main-img').src = src;
+}
+
+// ──────────────────────────────────────────────────────────────
+// OFFER BANNER (HOME)
+// ──────────────────────────────────────────────────────────────
+function renderOfferBanner() {
+  const sec = document.getElementById('offer-banner-section');
+  if (!offerBanner || !offerBanner.headline) { sec.innerHTML = ''; return; }
+  sec.innerHTML = `<div style="background:linear-gradient(135deg,var(--maroon-dark) 0%,var(--maroon-light) 100%);border:1px solid var(--gold);padding:2rem;text-align:center;position:relative;overflow:hidden">
+    <div style="position:absolute;top:-20px;left:-20px;font-size:8rem;opacity:0.04;line-height:1">🪷</div>
+    <p style="font-family:'Cinzel Decorative',serif;color:var(--gold-light);font-size:clamp(1rem,3vw,1.6rem);margin-bottom:0.5rem">${offerBanner.headline}</p>
+    <p style="font-family:'Cormorant Garamond',serif;color:var(--cream-dark);font-size:1.15rem;font-style:italic;margin-bottom:0.75rem">${offerBanner.subtext}</p>
+    ${offerBanner.code ? `<div style="display:inline-block;background:var(--gold);color:var(--maroon-dark);font-family:'Cinzel',serif;font-size:0.85rem;letter-spacing:0.2em;padding:0.5rem 2rem;margin-bottom:0.75rem">${offerBanner.code}</div>` : ''}
+    ${offerBanner.until ? `<p style="font-family:'Cinzel',serif;color:var(--gold);font-size:0.65rem;letter-spacing:0.15em;opacity:0.8">VALID UNTIL ${offerBanner.until}</p>` : ''}
+  </div>`;
+}
+
+// ──────────────────────────────────────────────────────────────
+// FOOTER
+// ──────────────────────────────────────────────────────────────
+function renderFooter() {
+  const s = storeInfo;
+  document.getElementById('footer-store-name').innerHTML = '🪷 ' + (s.name || 'Sree Gayathri Stores');
+  document.getElementById('footer-contact').innerHTML = `
+    <div>📞 <a href="tel:${s.phone}" style="color:var(--cream-dark);text-decoration:none;hover:color:var(--gold)">${s.phone}</a></div>
+    <div>✉️ <a href="mailto:${s.email}" style="color:var(--cream-dark);text-decoration:none">${s.email}</a></div>
+    <div style="font-size:0.95rem">📍 ${s.address}</div>
+    ${s.instagram ? `<div>📸 ${s.instagram}</div>` : ''}
+    ${s.maps ? `<div><a href="${s.maps}" target="_blank" style="color:var(--gold);text-decoration:none;font-family:'Cinzel',serif;font-size:0.65rem;letter-spacing:0.1em">VIEW ON MAP →</a></div>` : ''}
+  `;
+  document.getElementById('footer-hours').innerHTML = `
+    <div>${s.weekday}</div>
+    <div>${s.sunday}</div>
+  `;
+  // Update sidebar store hours
+  const sh = document.getElementById('sidebar-hours');
+  if (sh) sh.innerHTML = `<div>${s.weekday}</div><div>${s.sunday}</div>`;
+}
+
+// ──────────────────────────────────────────────────────────────
+// FLASH BAR
+// ──────────────────────────────────────────────────────────────
+function renderFlashBar() {
+  const track = document.getElementById('flashTrack');
+  const msgs = banners.length ? banners : DEFAULT_BANNERS;
+  const html = msgs.map(m => `<span>${m}</span>`).join('');
+  track.innerHTML = html + html; // duplicate for seamless loop
+}
+
+// ──────────────────────────────────────────────────────────────
+// WHATSAPP
+// ──────────────────────────────────────────────────────────────
+function openWhatsApp() {
+  const num = storeInfo.whatsapp || '919999999999';
+  window.open(`https://wa.me/${num}?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20your%20saree%20collection.`, '_blank');
+}
+
+// ──────────────────────────────────────────────────────────────
+// ADMIN — PRODUCTS
+// ──────────────────────────────────────────────────────────────
+function loadAdminProducts() {
+  document.getElementById('admin-product-list').innerHTML = products.map(p => `
+    <div style="background:white;border:1px solid var(--cream-dark);padding:1rem;display:flex;gap:1rem;align-items:center">
+      <img src="${p.images && p.images[0] ? p.images[0] : ''}" class="product-thumb-admin" alt="${p.name}"/>
+      <div class="flex-1">
+        <p style="font-family:'Cinzel',serif;font-size:0.8rem;color:var(--maroon)">${p.name}</p>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:0.9rem;color:#666">${p.category} · ${p.featured ? '⭐ Featured' : 'Not featured'}</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="editProduct(${p.id})" class="admin-btn-gold" style="font-size:0.65rem;padding:0.4rem 0.8rem">EDIT</button>
+        <button onclick="deleteProduct(${p.id})" class="admin-btn" style="font-size:0.65rem;padding:0.4rem 0.8rem;background:#c00">DEL</button>
+      </div>
+    </div>`).join('');
+}
+function openAddProduct() {
+  editingProductId = null;
+  document.getElementById('product-modal-title').textContent = 'ADD PRODUCT';
+  ['pm-name','pm-tagline','pm-desc','pm-fabric','pm-colour','pm-weave','pm-occasion','pm-tags'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('pm-category').value = '';
+  document.getElementById('pm-blouse').value = 'Included';
+  document.getElementById('pm-badge').value = '';
+  document.getElementById('pm-featured').checked = false;
+  document.getElementById('pm-edit-id').value = '';
+  document.getElementById('pm-img-preview').innerHTML = '';
+  pendingProductImages = [];
+  const m = document.getElementById('product-modal');
+  m.style.display = 'flex';
+}
+function editProduct(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  editingProductId = id;
+  document.getElementById('product-modal-title').textContent = 'EDIT PRODUCT';
+  document.getElementById('pm-name').value = p.name;
+  document.getElementById('pm-category').value = p.category;
+  document.getElementById('pm-tagline').value = p.tagline || '';
+  document.getElementById('pm-desc').value = p.desc || '';
+  document.getElementById('pm-fabric').value = p.fabric || '';
+  document.getElementById('pm-colour').value = p.colour || '';
+  document.getElementById('pm-weave').value = p.weave || '';
+  document.getElementById('pm-blouse').value = p.blouse || 'Included';
+  document.getElementById('pm-occasion').value = p.occasion || '';
+  document.getElementById('pm-badge').value = p.badge || '';
+  document.getElementById('pm-tags').value = (p.tags || []).join(', ');
+  document.getElementById('pm-featured').checked = !!p.featured;
+  document.getElementById('pm-edit-id').value = id;
+  pendingProductImages = [...(p.images || [])];
+  document.getElementById('pm-img-preview').innerHTML = pendingProductImages.map((src, i) =>
+    `<div style="position:relative"><img src="${src}" style="width:60px;height:60px;object-fit:cover;border:1px solid var(--cream-dark)"/><button onclick="removePendingImg(${i})" style="position:absolute;top:-4px;right:-4px;background:#c00;color:white;border:none;border-radius:50%;width:16px;height:16px;font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center">✕</button></div>`).join('');
+  const m = document.getElementById('product-modal');
+  m.style.display = 'flex';
+}
+function closeProductModal() { document.getElementById('product-modal').style.display = 'none'; }
+function removePendingImg(i) { pendingProductImages.splice(i, 1); editProduct(editingProductId || -1); }
+
+async function handleProductImages(files) {
+  for (const f of files) {
+    const b64 = await compressImage(f, 800);
+    pendingProductImages.push(b64);
+  }
+  document.getElementById('pm-img-preview').innerHTML = pendingProductImages.map((src, i) =>
+    `<div style="position:relative;display:inline-block;margin:2px"><img src="${src}" style="width:60px;height:60px;object-fit:cover;border:1px solid var(--cream-dark)"/><button onclick="removePendingImg(${i})" style="position:absolute;top:-4px;right:-4px;background:#c00;color:white;border:none;border-radius:50%;width:16px;height:16px;font-size:10px;cursor:pointer">✕</button></div>`).join('');
+}
+
+function saveProduct() {
+  const name = document.getElementById('pm-name').value.trim();
+  const cat = document.getElementById('pm-category').value;
+  if (!name || !cat) { alert('Name and category are required.'); return; }
+  const data = {
+    name, category: cat,
+    tagline: document.getElementById('pm-tagline').value,
+    desc: document.getElementById('pm-desc').value,
+    fabric: document.getElementById('pm-fabric').value,
+    colour: document.getElementById('pm-colour').value,
+    weave: document.getElementById('pm-weave').value,
+    blouse: document.getElementById('pm-blouse').value,
+    occasion: document.getElementById('pm-occasion').value,
+    badge: document.getElementById('pm-badge').value,
+    tags: document.getElementById('pm-tags').value.split(',').map(t => t.trim()).filter(Boolean),
+    featured: document.getElementById('pm-featured').checked,
+    images: pendingProductImages,
+  };
+  if (editingProductId) {
+    const i = products.findIndex(x => x.id === editingProductId);
+    products[i] = { ...products[i], ...data };
+  } else {
+    data.id = Date.now();
+    products.push(data);
+  }
+  LS.set('sg_products', products);
+  closeProductModal();
+  loadAdminProducts();
+  buildFeatured();
+  renderCollections(products);
+  alert('Product saved successfully!');
+}
+function deleteProduct(id) {
+  if (!confirm('Delete this product?')) return;
+  products = products.filter(x => x.id !== id);
+  LS.set('sg_products', products);
+  loadAdminProducts();
+  buildFeatured();
+}
+
+// ──────────────────────────────────────────────────────────────
+// ADMIN — BANNERS
+// ──────────────────────────────────────────────────────────────
+function loadAdminBanners() {
+  document.getElementById('banner-list').innerHTML = banners.map((b, i) => `
+    <div style="display:flex;gap:0.75rem;align-items:center;background:white;border:1px solid var(--cream-dark);padding:0.6rem 0.9rem">
+      <span style="flex:1;font-family:'Cormorant Garamond',serif;font-size:1rem">${b}</span>
+      <button onclick="removeBanner(${i})" style="background:#c00;color:white;border:none;padding:3px 8px;font-size:0.7rem;cursor:pointer">✕</button>
+    </div>`).join('');
+  const ob = offerBanner;
+  if (ob) {
+    document.getElementById('offer-headline').value = ob.headline || '';
+    document.getElementById('offer-subtext').value = ob.subtext || '';
+    document.getElementById('offer-code').value = ob.code || '';
+    document.getElementById('offer-until').value = ob.until || '';
+  }
+}
+function addBanner() {
+  const t = document.getElementById('new-banner-text').value.trim();
+  if (!t) return;
+  banners.push(t);
+  LS.set('sg_banners', banners);
+  document.getElementById('new-banner-text').value = '';
+  loadAdminBanners();
+  renderFlashBar();
+}
+function removeBanner(i) {
+  banners.splice(i, 1);
+  LS.set('sg_banners', banners);
+  loadAdminBanners();
+  renderFlashBar();
+}
+function saveOfferBanner() {
+  offerBanner = {
+    headline: document.getElementById('offer-headline').value,
+    subtext: document.getElementById('offer-subtext').value,
+    code: document.getElementById('offer-code').value,
+    until: document.getElementById('offer-until').value,
+  };
+  LS.set('sg_offer', offerBanner);
+  renderOfferBanner();
+  alert('Offer banner saved!');
+}
+
+// ──────────────────────────────────────────────────────────────
+// ADMIN — STORE INFO
+// ──────────────────────────────────────────────────────────────
+function loadAdminStore() {
+  const s = storeInfo;
+  document.getElementById('si-name').value = s.name || '';
+  document.getElementById('si-phone').value = s.phone || '';
+  document.getElementById('si-whatsapp').value = s.whatsapp || '';
+  document.getElementById('si-email').value = s.email || '';
+  document.getElementById('si-address').value = s.address || '';
+  document.getElementById('si-weekday').value = s.weekday || '';
+  document.getElementById('si-sunday').value = s.sunday || '';
+  document.getElementById('si-maps').value = s.maps || '';
+  document.getElementById('si-instagram').value = s.instagram || '';
+}
+function saveStoreInfo() {
+  storeInfo = {
+    name: document.getElementById('si-name').value,
+    phone: document.getElementById('si-phone').value,
+    whatsapp: document.getElementById('si-whatsapp').value,
+    email: document.getElementById('si-email').value,
+    address: document.getElementById('si-address').value,
+    weekday: document.getElementById('si-weekday').value,
+    sunday: document.getElementById('si-sunday').value,
+    maps: document.getElementById('si-maps').value,
+    instagram: document.getElementById('si-instagram').value,
+  };
+  LS.set('sg_store', storeInfo);
+  renderFooter();
+  alert('Store info saved!');
+}
+
+// ──────────────────────────────────────────────────────────────
+// ADMIN — GALLERY
+// ──────────────────────────────────────────────────────────────
+function loadAdminGallery() {
+  renderAdminGalleryGrid();
+  const zone = document.getElementById('gallery-upload-zone');
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('drag'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault(); zone.classList.remove('drag');
+    handleGalleryUpload(e.dataTransfer.files);
+  });
+}
+function renderAdminGalleryGrid() {
+  document.getElementById('gallery-admin-grid').innerHTML = gallery.map((g, i) => `
+    <div style="position:relative">
+      <img src="${g.src}" style="width:100%;height:80px;object-fit:cover;border:1px solid var(--cream-dark)"/>
+      <button onclick="deleteGalleryItem(${i})" style="position:absolute;top:2px;right:2px;background:rgba(200,0,0,0.85);color:white;border:none;width:18px;height:18px;font-size:10px;cursor:pointer;border-radius:50%">✕</button>
+    </div>`).join('');
+}
+async function handleGalleryUpload(files) {
+  for (const f of files) {
+    const b64 = await compressImage(f, 700);
+    gallery.push({ id: Date.now() + Math.random(), src: b64, caption: f.name.replace(/\.[^.]+$/, '') });
+  }
+  LS.set('sg_gallery', gallery);
+  renderAdminGalleryGrid();
+  renderGalleryPage();
+}
+function deleteGalleryItem(i) {
+  if (!confirm('Remove this photo?')) return;
+  gallery.splice(i, 1);
+  LS.set('sg_gallery', gallery);
+  renderAdminGalleryGrid();
+  renderGalleryPage();
+}
+
+// ──────────────────────────────────────────────────────────────
+// IMAGE COMPRESSION
+// ──────────────────────────────────────────────────────────────
+function compressImage(file, maxW = 800) {
+  return new Promise(res => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        let w = img.width, h = img.height;
+        if (w > maxW) { h = h * maxW / w; w = maxW; }
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        res(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// ──────────────────────────────────────────────────────────────
+// ADMIN TABS
+// ──────────────────────────────────────────────────────────────
+function switchTab(t) {
+  document.querySelectorAll('.admin-tab-content').forEach(el => el.classList.add('hidden'));
+  document.querySelectorAll('.admin-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('admin-' + t).classList.remove('hidden');
+  document.getElementById('tab-' + t).classList.add('active');
+}
+
+// ──────────────────────────────────────────────────────────────
+// DARK MODE
+// ──────────────────────────────────────────────────────────────
+function toggleDarkMode() {
+  const isDark = document.body.classList.toggle('dark-mode');
+  document.getElementById('dark-btn').textContent = isDark ? '☀️' : '🌙';
+  localStorage.setItem('sg_darkmode', isDark ? '1' : '0');
+}
+function initDarkMode() {
+  if (localStorage.getItem('sg_darkmode') === '1') {
+    document.body.classList.add('dark-mode');
+    const btn = document.getElementById('dark-btn');
+    if (btn) btn.textContent = '☀️';
+  }
+}
+
+// ──────────────────────────────────────────────────────────────
+// GALLERY LIGHTBOX
+// ──────────────────────────────────────────────────────────────
+let lightboxIdx = 0;
+function openLightbox(i) {
+  lightboxIdx = i;
+  const g = gallery[i];
+  if (!g) return;
+  document.getElementById('lightbox-img').src = g.src;
+  document.getElementById('lightbox-caption').textContent = g.caption || '';
+  document.getElementById('lightbox').classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('show');
+  document.body.style.overflow = '';
+}
+function lightboxNav(dir) {
+  lightboxIdx = (lightboxIdx + dir + gallery.length) % gallery.length;
+  openLightbox(lightboxIdx);
+}
+
+// ──────────────────────────────────────────────────────────────
+// ANNOUNCEMENT POPUP
+// ──────────────────────────────────────────────────────────────
+function showAnnounce() {
+  if (sessionStorage.getItem('sg_announced')) return;
+  setTimeout(() => {
+    document.getElementById('announce-popup').classList.add('show');
+  }, 1800);
+}
+function closeAnnounce() {
+  document.getElementById('announce-popup').classList.remove('show');
+  sessionStorage.setItem('sg_announced', '1');
+}
+
+// ──────────────────────────────────────────────────────────────
+// SHARE PRODUCT VIA WHATSAPP
+// ──────────────────────────────────────────────────────────────
+function shareProductWhatsApp() {
+  const name = document.getElementById('detail-name').textContent;
+  const cat  = document.getElementById('detail-breadcrumb').textContent.split(' / ')[0];
+  const num  = storeInfo.whatsapp || '916379476029';
+  const msg  = encodeURIComponent(
+    `🪷 *${name}*\n_${cat}_\n\nI saw this saree at Sree Gayathri Stores and would like to know more!\n\nSree Gayathri Stores\n📞 +91 637-947-6029\nChinnalapatti, Tamil Nadu`
+  );
+  window.open(`https://wa.me/?text=${msg}`, '_blank');
+}
+
+// ──────────────────────────────────────────────────────────────
+// DRAG-AND-DROP for product modal
+// ──────────────────────────────────────────────────────────────
+function initProductModalDrag() {
+  const zone = document.getElementById('pm-upload-zone');
+  zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('drag'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('drag'));
+  zone.addEventListener('drop', e => {
+    e.preventDefault(); zone.classList.remove('drag');
+    handleProductImages(e.dataTransfer.files);
+  });
+}
+
+// ──────────────────────────────────────────────────────────────
+// INIT
+// ──────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  buildCarousel();
+  buildCategoryTiles();
+  buildFeatured();
+  renderFlashBar();
+  renderOfferBanner();
+  renderFooter();
+  renderCollections(products);
+  initProductModalDrag();
+  initDarkMode();
+  showAnnounce();
+
+  // Footer triple-click
+  document.getElementById('footer-store-name').addEventListener('click', footerNameClick);
+
+  // Keyboard close
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeProductPage();
+      closeAdminModal();
+      closeAdmin();
+      closeLightbox();
+      closeAnnounce();
+      document.getElementById('product-modal').style.display = 'none';
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('sidebar-overlay').classList.remove('show');
+    }
+    // Lightbox arrow keys
+    if (document.getElementById('lightbox').classList.contains('show')) {
+      if (e.key === 'ArrowLeft') lightboxNav(-1);
+      if (e.key === 'ArrowRight') lightboxNav(1);
+    }
+  });
+
+  // Close lightbox on background click
+  document.getElementById('lightbox').addEventListener('click', function(e) {
+    if (e.target === this) closeLightbox();
+  });
+  // Close announce on background click
+  document.getElementById('announce-popup').addEventListener('click', function(e) {
+    if (e.target === this) closeAnnounce();
+  });
+});
+</script>
+</body>
+</html>
